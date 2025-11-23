@@ -70,6 +70,7 @@ def _test_components(model):
     """Test components"""
     assert "GridSearchCV" in str(type(model))
     current_components = [str(model.estimator[i]) for i in range(len(model.estimator))]
+    print("Current components:", current_components)
     for component in MODEL_COMPONENTS:
         assert any(component in x for x in current_components)
 
@@ -139,3 +140,4 @@ def test_homework():
     _test_components(model)
     _test_scores(model, x_train, y_train, x_test, y_test)
     _test_metrics(metrics)
+test_homework()
